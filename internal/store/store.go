@@ -102,6 +102,21 @@ func loadJSONL[T any](filename string) ([]T, error) {
 	return out, scanner.Err()
 }
 
+type DenialRecord struct {
+	SessionID string    `json:"session_id"`
+	FilePath  string    `json:"file_path"`
+	Reason    string    `json:"reason"` // "duplicate_read" | "oversized"
+	Timestamp time.Time `json:"timestamp"`
+}
+
+func AppendDenial(r DenialRecord) error {
+	return appendJSONL("denials.jsonl", r)
+}
+
+func LoadDenials() ([]DenialRecord, error) {
+	return loadJSONL[DenialRecord]("denials.jsonl")
+}
+
 func LoadSessions() ([]SessionRecord, error) {
 	return loadJSONL[SessionRecord]("sessions.jsonl")
 }

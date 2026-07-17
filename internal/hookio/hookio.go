@@ -51,5 +51,23 @@ func (o Output) Print() error {
 type PermissionDecision struct {
 	HookEventName            string `json:"hookEventName"`
 	PermissionDecision       string `json:"permissionDecision"` // "allow" | "deny" | "ask"
-	PermissionDecisionReason string `json:"permissionDecisionReason"`
+	PermissionDecisionReason string `json:"permissionDecisionReason,omitempty"`
+	AdditionalContext        string `json:"additionalContext,omitempty"`
+}
+
+// PostToolUseOutput lets a PostToolUse hook append context or (on
+// Claude Code v2.1.121+) rewrite the tool's output before the model
+// sees it via UpdatedToolOutput. On older versions the field is simply
+// ignored, so it's safe to always set it.
+type PostToolUseOutput struct {
+	HookEventName     string `json:"hookEventName"`
+	AdditionalContext string `json:"additionalContext,omitempty"`
+	UpdatedToolOutput string `json:"updatedToolOutput,omitempty"`
+}
+
+// PromptSubmitOutput injects a note into the model's context right
+// after a user prompt, before Claude processes it.
+type PromptSubmitOutput struct {
+	HookEventName     string `json:"hookEventName"`
+	AdditionalContext string `json:"additionalContext,omitempty"`
 }

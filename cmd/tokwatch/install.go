@@ -33,8 +33,9 @@ func runInstall(args []string) error {
 
 	addSimpleHook(hooksRaw, "SessionStart", "tokwatch hook sessionstart")
 	addSimpleHook(hooksRaw, "Stop", "tokwatch hook stop")
-	addMatchedHook(hooksRaw, "PreToolUse", "Read|Bash|Task|Write|Edit", "tokwatch hook pretooluse")
-	addMatchedHook(hooksRaw, "PostToolUse", "Read|Bash|Task|Write|Edit", "tokwatch hook posttooluse")
+	addSimpleHook(hooksRaw, "UserPromptSubmit", "tokwatch hook userpromptsubmit")
+	addMatchedHook(hooksRaw, "PreToolUse", "Read|Write|Edit", "tokwatch hook pretooluse")
+	addMatchedHook(hooksRaw, "PostToolUse", "Read|Bash|Grep|Task|Write|Edit", "tokwatch hook posttooluse")
 
 	settings["hooks"] = hooksRaw
 

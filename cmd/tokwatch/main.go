@@ -24,6 +24,8 @@ func main() {
 		err = runReport(os.Args[2:])
 	case "hogs":
 		err = runHogs(os.Args[2:])
+	case "suggest":
+		err = runSuggest(os.Args[2:])
 	case "hook":
 		err = runHook(os.Args[2:])
 	case "-h", "--help", "help":
@@ -49,7 +51,15 @@ Usage:
   tokwatch status            show current session's context-window usage
   tokwatch report [--days N] cost/token summary by project and model
   tokwatch hogs [session]    rank what ate the most context in a session
+  tokwatch suggest           propose CLAUDE.md rules from denial history
   tokwatch hook <event>      internal: invoked by Claude Code hooks
+
+Once installed, tokwatch actively intervenes during sessions:
+  - denies a repeat Read, handing back the cached content instead
+  - hard-blocks reads of files over 1000 lines / 50KB, with guidance
+    to use Grep or offset/limit instead
+  - truncates huge Bash/Grep output to the last 100 lines
+  - injects a one-line context-budget status before each prompt
 
 Run "tokwatch install" first, then use Claude Code normally.
 `)
